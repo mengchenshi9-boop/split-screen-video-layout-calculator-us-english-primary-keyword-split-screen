@@ -1,25 +1,25 @@
 {
-  "title": "Cookie Notice – Split-Screen Video Layout Calculator",
-  "description": "This site sets no advertising or tracking cookies and uses no consent banner, because it only counts visits in aggregate.",
-  "h1": "Cookie notice",
-  "heroText": "",
+  "title": "Cookie Policy — Split-Screen Video Layout Calculator",
+  "description": "Cookie Policy for Split-Screen Video Layout Calculator: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Split-Screen Video Layout Calculator. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies-used",
-      "title": "Which cookies are used",
-      "body": "None beyond what the page needs to work. The site sets no advertising, tracking or analytics cookies, so there is no consent banner to click."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "withdrawal",
-      "title": "Changing or withdrawing",
-      "body": "Anything your browser stores for this site can be cleared at any time in your browser settings. Clearing it changes nothing about how the calculator works, since your inputs are never stored by the site."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie notice",
-    "url": "https://site.example/cookies/"
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-26"
   }
 }

@@ -1,0 +1,2 @@
+import {Header,Footer} from '../Layout'
+export default function Shell({children}:{children:React.ReactNode}){return <><a href="#main">Skip to content</a><Header brand={<a href="/">Split Screen Video Layout Calculator</a>} links={<><a href="/about/">About</a><a href="/contact/">Contact</a></>}/><main id="main">{children}</main><Footer><a href="/">Calculator</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/cookies/">Cookies</a></Footer></>}

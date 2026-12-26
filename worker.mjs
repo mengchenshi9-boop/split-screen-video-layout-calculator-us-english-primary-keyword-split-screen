@@ -202,6 +202,14 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const path = new URL(request.url).pathname;
+    if(path.startsWith('/api/')) {
+      const kit = await handleShipsiteAuth(request,env) || await handleShipsiteRelay(request,env);
+      if(kit) return kit;
+      if(path==='/api/_site/events') return recordEvent(request,env);
+      if(path==='/api/_site/contact') return contact(request,env);
+      return Response.json({ok:false},{status:404});
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +255,48 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+import {handleShipsiteAuth} from './lib/shipsite-auth.mjs';
+import {handleShipsiteRelay} from './lib/shipsite-relay.mjs';
+const visits=new Map();
+async function contact(request,env){
+ const fail=status=>Response.json({ok:false},{status});
+ if(request.method!=='POST')return fail(405);
+ if(request.headers.get('origin') && request.headers.get('origin')!==new URL(request.url).origin)return fail(403);
+ const body=await request.json().catch(()=>null);
+ const email=String(body?.email??'').trim(),message=String(body?.message??'').trim();
+ if(!/^\S+@\S+\.\S+$/.test(email)||email.length>254||!message||message.length>5000)return fail(400);
+ const key=(env.SHIPSITE_ENVIRONMENT==='preview'&&request.headers.get('x-shipsite-qa-visit'))||request.headers.get('cf-connecting-ip');
+ for(const [k,v] of visits)if(v.until<Date.now())visits.delete(k);
+ const visit=visits.get(key)||{count:0,until:Date.now()+60000};visits.set(key,visit);if(++visit.count>6)return fail(429);
+ const id='msg_'+crypto.randomUUID().replaceAll('-','').slice(0,16);
+ try{await env.DB.prepare('INSERT INTO shipsite_contact_messages (id,path,payload,created_at) VALUES (?,?,?,?)').bind(id,'/contact/',JSON.stringify({email,message}),new Date().toISOString()).run();return Response.json({ok:true,id})}catch{return fail(503)}
+}
+const visitors=new Map();
+async function recordEvent(request,env){
+ const fail=status=>Response.json({ok:false},{status});
+ if(request.method!=='POST')return fail(405);
+ const h=request.headers;
+ if(h.has('origin') && h.get('origin')!==new URL(request.url).origin)return fail(403);
+ const key=h.get('x-shipsite-qa-visit')||h.get('cf-connecting-ip')||'local';
+ const minute=Math.floor(Date.now()/60000);
+ let count=visitors.get(key);
+ if(!count||count.minute!==minute){
+   if(visitors.size>=10000) visitors.delete(visitors.keys().next().value);
+   visitors.set(key,count={minute,n:0});
+ }
+ if(++count.n>120)return fail(429);
+ const data=await request.json().catch(()=>null);
+ if(typeof data?.name!=='string'||!/^[a-z][a-z0-9_]{1,39}$/.test(data.name)||['purchase','refund'].includes(data.name))return fail(400);
+ const path=String(data.path||'/').split(/[?#]/)[0];
+ if(!/^\/(?:about|contact|privacy|cookies|terms)?\/?$/.test(path))return fail(400);
+ const props=Object.create(null);
+ for(const [k,v] of Object.entries(data.props||{}).slice(0,24)){
+   if(/^(utm_(source|medium|campaign|content)|probe|tool|tool_id|capability|operation|action|format|duration_ms|duration|code|error_code|example|source|result|method|status|placement|kind|route|event_id)$/.test(k)&&(['boolean','number'].includes(typeof v)||typeof v==='string'&&/^[\w .:/-]{1,90}$/.test(v)))props[k]=v;
+ }
+ if(h.has('x-shipsite-qa-visit')||h.get('x-shipsite-probe')==='1')props.probe=1;
+ const id='evt_'+crypto.randomUUID().replaceAll('-','').slice(0,16);
+ try{
+   await env.DB.prepare('INSERT INTO shipsite_events (id,name,path,props,occurred_at,sid) VALUES (?,?,?,?,?,?)').bind(id,data.name,path,JSON.stringify(props),new Date().toISOString(),'').run();
+   return Response.json({ok:true,id});
+ }catch{return fail(503)}
+}
