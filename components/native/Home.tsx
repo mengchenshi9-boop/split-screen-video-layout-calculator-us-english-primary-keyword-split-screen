@@ -42,7 +42,7 @@ export default function Home(){
    <form noValidate className={styles.form} onSubmit={e=>{e.preventDefault();if(!r.error)setSubmitted(true)}}>
      <Fields className={styles.rows} columns={3}>{controls.slice(0,3)}</Fields>
      <Fields className={styles.rows} columns={2}>{controls.slice(3)}</Fields>
-     <PrimaryAction data-tool-action="calculate" data-jtbd-action="true" type="submit" disabled={!!r.error}>
+     <PrimaryAction data-tool-action="calculate" data-jtbd-action="true" type={r.error?'button':'submit'} onClick={r.error?()=>document.getElementById(r.error)?.focus():undefined}>
        {r.error?`Edit ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()}`:submitted?'Layout calculated':copy.ctas[0].label}</PrimaryAction>
    </form>
  } result={<>
