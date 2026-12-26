@@ -23,13 +23,13 @@ function Clipboard({text}:{text:string}) {
 }
 
 export default function Home(){
- const [v,set]=useState(initial),[done,finish]=useState(false)
+ const [v,set]=useState(initial),[submitted,setSubmitted]=useState(false)
  const r=split(v)
  const controls=Object.keys(initial).map((id,i)=>{
-   const attrs={id,"data-tool-input":id,"data-input-id":id,"data-input":id,name:id,value:v[id],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>{set({...v,[id]:e.target.value});finish(false)}}
-   return <Field key={id} label={labels[i]} htmlFor={id}>{i===3||i===4?<select {...attrs}><option value="1">{i===3?'Side by side':'Fit (letterbox)'}</option><option value="2">{i===3?'Stacked':'Fill (crop)'}</option></select>:<input {...attrs} inputMode="numeric" aria-invalid={r.error===id} aria-describedby={r.error===id?"layout-error":undefined}/>}</Field>
+   const attrs={id,"data-tool-input":id,"data-input-id":id,"data-input":id,name:id,value:v[id],onChange:(e:React.ChangeEvent<HTMLInputElement|HTMLSelectElement>)=>{const value=e.currentTarget.value;set(prev=>({...prev,[id]:value}));setSubmitted(false)}}
+   return <Field key={id} label={labels[i]} htmlFor={id}>{i===3||i===4?<select {...attrs}><option value="1">{i===3?'Side by side':'Fit (letterbox)'}</option><option value="2">{i===3?'Stacked':'Fill (crop)'}</option></select>:<input {...attrs} type="number" required min={id==='gap'?0:1} max={9999999} step={1} inputMode="numeric" aria-invalid={r.error===id} aria-describedby={r.error===id?"layout-error":undefined}/>}</Field>
  })
- const state=r.error?'error':done?'success':'idle'
+ const state=r.error?'error':submitted?'success':'result'
  const lines=r.panes?.map((p,i)=>({
    panel:`Clip ${i?'B':'A'} · ${p.w} × ${p.h} px`,
    origin:`x = ${p.x}, y = ${p.y}`,
@@ -39,17 +39,16 @@ export default function Home(){
  return <Shell><HeroTool title={copy.h1} intro={copy.heroText}>
  <div data-operation="tool-spec" data-state={state} data-capability="split-layout-calc">
  <ToolFrame id="split-layout-calc" state={state} input={
-   <form className={styles.form} onSubmit={e=>{e.preventDefault();if(!r.error)finish(true)}}>
+   <form noValidate className={styles.form} onSubmit={e=>{e.preventDefault();if(!r.error)setSubmitted(true)}}>
      <Fields className={styles.rows} columns={3}>{controls.slice(0,3)}</Fields>
      <Fields className={styles.rows} columns={2}>{controls.slice(3)}</Fields>
-     <PrimaryAction data-tool-action="calculate" data-jtbd-action="true" type={r.error?'button':'submit'}
-       onClick={()=>{if(r.error)document.getElementById(r.error)?.focus()}}>
-       {r.error?`Edit ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()}`:done?'Layout calculated':copy.ctas[0].label}</PrimaryAction>
+     <PrimaryAction data-tool-action="calculate" data-jtbd-action="true" type="submit" disabled={!!r.error}>
+       {r.error?`Edit ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()}`:submitted?'Layout calculated':copy.ctas[0].label}</PrimaryAction>
    </form>
  } result={<>
- <div className={styles.result} role="status" data-tool-output="true">
+ <div className={styles.result} role="status" data-tool-output={r.panes?"true":undefined}>
  {!r.panes?<p id="layout-error">{r.space?'Reduce the gap to leave at least two pixels.':`Enter the ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()} as a whole number from ${r.error==='gap'?0:1} to 9999999.`}</p>:<>
-   <strong>{done?'Panel coordinates':'Live preview'} · {r.W} × {r.H}</strong>
+   <strong>{submitted?'Panel coordinates':'Live preview'} · {r.W} × {r.H}</strong>
    <svg viewBox={`0 0 ${r.W} ${r.H}`} width="100%" height="160" aria-label="Panel positions and centered sources" role="img">
      {r.panes.map((p,i)=><svg key={i} x={p.x} y={p.y} width={p.w} height={p.h} overflow="hidden">
        <rect width={p.w} height={p.h} fill="#111827"/>

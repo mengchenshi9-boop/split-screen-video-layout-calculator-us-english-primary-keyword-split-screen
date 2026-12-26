@@ -1,7 +1,7 @@
 .form, .rows, .result, .clipboard { display:grid; gap:16px; min-inline-size:0; }
 .result { overflow-wrap:anywhere; }
 .result p { margin-block:0; }
-.clipboard button { cursor:pointer; border:1px solid currentColor; border-radius:8px; padding:10px; font-weight:600; }
+.clipboard button { min-height:44px; cursor:pointer; border:1px solid currentColor; border-radius:8px; padding:10px; font-weight:600; }
 .clipboard button:active { transform:translateY(1px); }
 .clipboard textarea { font:inherit; }
 .examples th { white-space:nowrap; }
