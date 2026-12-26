@@ -1,0 +1,25 @@
+{
+  "title": "Cookie Notice – Split-Screen Video Layout Calculator",
+  "description": "This site sets no advertising or tracking cookies and uses no consent banner, because it only counts visits in aggregate.",
+  "h1": "Cookie notice",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-used",
+      "title": "Which cookies are used",
+      "body": "None beyond what the page needs to work. The site sets no advertising, tracking or analytics cookies, so there is no consent banner to click."
+    },
+    {
+      "id": "withdrawal",
+      "title": "Changing or withdrawing",
+      "body": "Anything your browser stores for this site can be cleared at any time in your browser settings. Clearing it changes nothing about how the calculator works, since your inputs are never stored by the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie notice",
+    "url": "https://site.example/cookies/"
+  }
+}

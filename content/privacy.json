@@ -1,0 +1,30 @@
+{
+  "title": "Privacy Policy – Split-Screen Video Layout Calculator",
+  "description": "What this site collects: nothing you type into the calculator leaves your browser, and no advertising or tracking cookies are used.",
+  "h1": "Privacy policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "data",
+      "title": "What the site handles",
+      "body": "The calculator runs on your device. The dimensions, resolutions and options you enter never leave your browser, are not sent to a server, and are not stored once you close the page. The site processes no accounts, no uploads and no payments."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics and cookies",
+      "body": "The site counts page views and tool interactions in aggregate, without cookies, identifiers or device storage, so no individual visit can be traced back to you. No advertising or tracking cookies are set."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to reach the site",
+      "body": "Because no personal data is collected or kept, there is normally nothing to access or delete. If you believe otherwise, or have a privacy question, write through the form on the contact page and the owner will respond."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy policy",
+    "url": "https://site.example/privacy/"
+  }
+}

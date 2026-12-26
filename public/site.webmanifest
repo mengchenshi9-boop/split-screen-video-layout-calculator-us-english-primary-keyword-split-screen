@@ -1,0 +1,16 @@
+{
+  "name": "Split-Screen Video Layout Calculator — US English. Primary Keyword: Split Screen",
+  "short_name": "Split-Screen Video Layou",
+  "description": "Enter canvas size, gap, direction and both source resolutions to get exact split-screen pane sizes and x/y coordinates in your browser. Free, no upload, no sign-up.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eef1f4",
+  "theme_color": "#eef1f4",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

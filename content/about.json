@@ -1,0 +1,41 @@
+{
+  "title": "About – Split-Screen Video Layout Calculator",
+  "description": "Who runs this split screen layout calculator, how it works, and what it deliberately does not do.",
+  "h1": "About this calculator",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Use the calculator",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What this site is",
+      "body": "An independent site run by its owner. It exists for one job: giving hobby video editors the exact pixel layout for a two-panel split screen before they start cutting, free and without an account."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a result is made",
+      "body": "The calculator runs entirely in your browser. You type the canvas dimensions, gap width, layout direction, both source resolutions and a fit or fill choice; it returns each panel's target size and x y coordinates with a visual preview. Because everything happens on your device, no video or number you enter is uploaded or stored anywhere."
+    },
+    {
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "It does not open, cut, render or export video files, and it does not read resolutions from your footage: the source resolutions are only as accurate as what you type in. It also carries no accounts, no paywall and no advertising."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "One person runs this site and answers the messages it receives. If a layout looks wrong or a canvas you need is missing, write through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About",
+    "url": "https://site.example/about/"
+  }
+}

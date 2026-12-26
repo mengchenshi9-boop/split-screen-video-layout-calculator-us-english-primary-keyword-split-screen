@@ -1,0 +1,30 @@
+{
+  "title": "Contact – Split-Screen Video Layout Calculator",
+  "description": "Write to the owner of this split screen calculator: report a result that looks wrong, suggest a feature, or ask a privacy question.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "write-about",
+      "title": "What to write about",
+      "body": "Use the form below for anything about this site: a layout result that looks wrong, a canvas size or option that is missing, a question about how the calculator works, or a privacy request about anything connected to you."
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "For a result that looks wrong, include your canvas dimensions, gap width, layout direction, fit or fill choice, both source resolutions, the coordinates you got and the ones you expected. That is enough to reproduce the calculation and answer you properly. You can normally expect a reply within a few days."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The site calculates layouts only, so messages asking to edit, cut or export footage are outside what it can do. It also cannot recommend or troubleshoot other video editors."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://site.example/contact/"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "title": "Split Screen Video Dimensions Calculator – Free, No Upload",
+  "description": "Free split screen video dimensions calculator. Enter canvas size, gap and two source resolutions to get each panel's exact pixel size and x y coordinates. No upload, no sign-up.",
+  "h1": "Split screen video dimensions calculator",
+  "heroText": "Enter your canvas size, gap width, layout direction and both source resolutions, and the calculator returns each panel's exact pixel size and x y coordinates in one step. It is free, runs in your browser, and there is nothing to upload and no account to make.",
+  "ctas": [
+    {
+      "label": "Calculate my split screen layout",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the layout is worked out",
+      "body": "One formula governs every layout the tool produces, so the preview, the coordinates and the examples below always agree with each other. In a clip editor such as [Kapwing's split screen tool](https://www.kapwing.com/tools/make/split-screen), you resize panels by dragging until they look right (read December 2026); here you get the exact numbers before you open an editor.",
+      "steps": [
+        {
+          "title": "Set the canvas",
+          "body": "Type the canvas dimensions or pick a preset such as a 1080p canvas or a vertical 1080×1920 frame."
+        },
+        {
+          "title": "Choose the direction and the gap width",
+          "body": "A side by side layout splits the canvas left and right; a vertical split screen stacks the panels top and bottom. Any gap width works, including odd numbers: each panel is rounded to whole pixels so no panel crosses the canvas edge."
+        },
+        {
+          "title": "Pick fit or fill",
+          "body": "Fit mode scales your whole clip down until it fits inside its panel, leaving empty space if the aspect ratio differs. Fill mode covers the panel completely and crops and scales away the overflow."
+        },
+        {
+          "title": "Read the preview and copy the coordinates",
+          "body": "The preview draws both panels at their true proportions, and each panel shows its target width and height plus the x y coordinates of its top-left corner, ready to copy into your editor's position fields."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Worked examples",
+      "body": "These layouts come straight from the same formula the tool uses, so you can check your own inputs against them.",
+      "table": {
+        "caption": "Worked layouts on common canvases",
+        "columns": [
+          "Canvas",
+          "Layout",
+          "Gap",
+          "Each panel",
+          "Positions"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "1920×1080",
+              "Side by side",
+              "20 px",
+              "950×1080",
+              "x = 0 and x = 970"
+            ],
+            "status": "working",
+            "recordKey": "ex-1920x1080-side-20",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "1080×1920",
+              "Stacked",
+              "20 px",
+              "1080×950",
+              "y = 0 and y = 970"
+            ],
+            "status": "working",
+            "recordKey": "ex-1080x1920-stack-20",
+            "observedAt": "2026-12-26"
+          },
+          {
+            "cells": [
+              "1920×1080",
+              "Side by side",
+              "15 px",
+              "952×1080 and 953×1080",
+              "x = 0 and x = 967"
+            ],
+            "status": "working",
+            "recordKey": "ex-1920x1080-side-15",
+            "observedAt": "2026-12-26"
+          }
+        ],
+        "lastCheckedAt": "2026-12-26"
+      }
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "This is a calculator, not an editing suite: it computes the layout and leaves the cutting to your editor. No video resolution is read from a file, nothing is uploaded, and no rendering or export happens here. When your layout is set, [Clipchamp's split screen editor](https://clipchamp.com/en/split-screen-video-editor/) is one of the tools people use to place the panels and export the finished video (read December 2026)."
+    },
+    {
+      "id": "closing",
+      "title": "Get your coordinates",
+      "body": "Set your canvas once and copy both panels' positions in seconds. The [about page](/about/) tells you who runs the site and how the result is made."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does an odd gap width still fit the canvas?",
+      "answer": "Each half of the canvas gets (canvas width − gap) ÷ 2 pixels. An odd gap cannot halve evenly, so one panel keeps the spare pixel. Rounding always lands inside the canvas, which is why the 15 px example above ends at x = 967 instead of overflowing."
+    },
+    {
+      "question": "My clips are 4K but my canvas is 1080p. Which mode should I choose?",
+      "answer": "Choose fill when you want each panel completely covered: the clip is scaled down and the edges are cropped to match the panel. Choose fit when the whole frame must stay visible, such as gameplay or documents, and empty bars around the clip are acceptable."
+    },
+    {
+      "question": "What do I do with the coordinates afterwards?",
+      "answer": "Open your video editor, place each clip on its own layer, and type the panel's width, height and x y coordinates into its position and transform fields. The preview's proportions tell you at a glance whether the layout matches what you planned."
+    },
+    {
+      "question": "Does the calculator work on a phone?",
+      "answer": "Yes. It runs entirely in your browser on any recent phone or computer, and no video file ever leaves your device because there is no upload step at all."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Split-Screen Video Layout Calculator — US English. Primary Keyword: Split Screen",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does an odd gap width still fit the canvas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each half of the canvas gets (canvas width − gap) ÷ 2 pixels. An odd gap cannot halve evenly, so one panel keeps the spare pixel. Rounding always lands inside the canvas, which is why the 15 px example above ends at x = 967 instead of overflowing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "My clips are 4K but my canvas is 1080p. Which mode should I choose?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose fill when you want each panel completely covered: the clip is scaled down and the edges are cropped to match the panel. Choose fit when the whole frame must stay visible, such as gameplay or documents, and empty bars around the clip are acceptable."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do I do with the coordinates afterwards?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open your video editor, place each clip on its own layer, and type the panel's width, height and x y coordinates into its position and transform fields. The preview's proportions tell you at a glance whether the layout matches what you planned."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the calculator work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs entirely in your browser on any recent phone or computer, and no video file ever leaves your device because there is no upload step at all."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Split screen video dimensions calculator",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Terms of Use – Split-Screen Video Layout Calculator",
+  "description": "The terms for using this free layout calculator: acceptable use, the warranty boundary, liability and non-affiliation.",
+  "h1": "Terms of use",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Acceptable use",
+      "body": "You may use the calculator free of charge for any lawful purpose, including commercial video projects. Do not attempt to disrupt the site, scrape it in a way that degrades it for others, or present it as your own service."
+    },
+    {
+      "id": "warranty",
+      "title": "Warranty boundary",
+      "body": "The calculator is provided as is. Every layout follows the documented rounding rules, but you are responsible for checking the coordinates against your editing software before publishing anything. No specific outcome from your footage is guaranteed."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the fullest extent the law allows, the site's owner is not liable for any loss arising from the use of the calculator or from decisions made with its output."
+    },
+    {
+      "id": "status-and-affiliation",
+      "title": "Availability and non-affiliation",
+      "body": "The site may change or end the service at any time. It is independent and not affiliated with, sponsored by or endorsed by any video editor or brand it names; those names are used only to describe where its coordinates can be applied."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of use",
+    "url": "https://site.example/terms/"
+  }
+}
