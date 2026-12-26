@@ -46,7 +46,7 @@ export default function Home(){
        {r.error?`Edit ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()}`:submitted?'Layout calculated':copy.ctas[0].label}</PrimaryAction>
    </form>
  } result={<>
- <div className={styles.result} role="status" data-tool-output={r.panes?"true":undefined}>
+ <div className={styles.result} role="status" data-tool-output="true">
  {!r.panes?<p id="layout-error">{r.space?'Reduce the gap to leave at least two pixels.':`Enter the ${labels[Object.keys(initial).indexOf(r.error)].toLowerCase()} as a whole number from ${r.error==='gap'?0:1} to 9999999.`}</p>:<>
    <strong>{submitted?'Panel coordinates':'Live preview'} · {r.W} × {r.H}</strong>
    <svg viewBox={`0 0 ${r.W} ${r.H}`} width="100%" height="160" aria-label="Panel positions and centered sources" role="img">
